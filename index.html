@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Product Launch Quiz</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600&family=Playfair+Display:wght@400;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'PT Sans', sans-serif;
+      background: #f7f7f7;
+      color: #222;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    .quiz-header {
+      background: #1D9ABC;
+      padding: 20px 24px 0;
+      text-align: center;
+    }
+
+    .quiz-header__label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #FFBD4A;
+      margin-bottom: 6px;
+    }
+
+    .quiz-header__title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 400;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    /* ── PROGRESS BAR ── */
+    .progress-bar-wrap {
+      background: rgba(0,0,0,0.15);
+      height: 4px;
+      width: 100%;
+    }
+
+    .progress-bar-fill {
+      background: #FFBD4A;
+      height: 4px;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .quiz-body {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    /* ── STEP ── */
+    .step {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── STEP COUNTER ── */
+    .step-counter {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #1D9ABC;
+      margin-bottom: 14px;
+    }
+
+    /* ── QUESTION ── */
+    .question-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(20px, 3.5vw, 26px);
+      font-weight: 400;
+      line-height: 1.35;
+      color: #111;
+      margin-bottom: 28px;
+    }
+
+    /* ── ANSWER CARDS ── */
+    .answers {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .answer-btn {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #fff;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 16px 20px;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'PT Sans', sans-serif;
+      font-size: 16px;
+      color: #333;
+      line-height: 1.5;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+      width: 100%;
+    }
+
+    .answer-btn:hover {
+      border-color: #1D9ABC;
+      background: #f0f9fc;
+      transform: translateX(3px);
+    }
+
+    .answer-btn.selected {
+      border-color: #1D9ABC;
+      background: #1D9ABC;
+      color: #fff;
+    }
+
+    .answer-btn.selected .answer-letter {
+      background: #fff;
+      color: #1D9ABC;
+    }
+
+    .answer-letter {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      background: #FFBD4A;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #111;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    /* ── EMAIL STEP ── */
+    .email-step__intro {
+      font-size: 17px;
+      color: #444;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      height: 48px;
+      border: 2px solid #e0e0e0;
+      border-radius: 5px;
+      padding: 0 16px;
+      font-family: 'PT Sans', sans-serif;
+      font-size: 16px;
+      color: #222;
+      background: #fff;
+      transition: border-color 0.15s ease;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: #1D9ABC;
+    }
+
+    .form-group input.error {
+      border-color: #e04040;
+    }
+
+    .error-msg {
+      font-size: 13px;
+      color: #e04040;
+      margin-top: 5px;
+      display: none;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-block;
+      background: #FFBD4A;
+      color: #111;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 16px 40px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+      margin-top: 8px;
+      line-height: 1;
+    }
+
+    .btn-primary:hover {
+      background: #f5ae30;
+      transform: translateY(-1px);
+    }
+
+    /* ── LOADING STEP ── */
+    .loading-step {
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .loading-step__title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 400;
+      color: #111;
+      margin-bottom: 16px;
+    }
+
+    .loading-step__sub {
+      font-size: 17px;
+      color: #666;
+      margin-bottom: 40px;
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid #e0e0e0;
+      border-top-color: #1D9ABC;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ── PRIVACY NOTE ── */
+    .privacy-note {
+      font-size: 13px;
+      color: #999;
+      margin-top: 14px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="quiz-header">
+    <p class="quiz-header__label">Free quiz</p>
+    <h1 class="quiz-header__title">What's really stopping your digital product launch?</h1>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+  </div>
+
+  <!-- QUIZ BODY -->
+  <div class="quiz-body">
+
+    <!-- ── STEP 0: EMAIL ── -->
+    <div class="step active" id="step-0">
+      <p class="question-text" style="margin-bottom:12px;">Before we dive in — where should we send your result?</p>
+      <p class="email-step__intro">Enter your details below, then answer five quick questions. Your personalised result will be waiting at the end.</p>
+      <div class="form-group">
+        <label for="firstName">First name</label>
+        <input type="text" id="firstName" placeholder="Your first name" autocomplete="given-name" />
+        <p class="error-msg" id="firstNameError">Please enter your first name</p>
+      </div>
+      <div class="form-group">
+        <label for="emailInput">Email address</label>
+        <input type="email" id="emailInput" placeholder="you@example.com" autocomplete="email" />
+        <p class="error-msg" id="emailError">Please enter a valid email address</p>
+      </div>
+      <button class="btn-primary" onclick="startQuiz()">Start the quiz &rarr;</button>
+      <p class="privacy-note">No spam. Just your result. Unsubscribe any time.</p>
+    </div>
+
+    <!-- ── STEP 1 ── -->
+    <div class="step" id="step-1">
+      <p class="step-counter">Question 1 of 5</p>
+      <p class="question-text">You've got an idea for a digital product. Where are you with it right now?</p>
+      <div class="answers">
+        <button class="answer-btn" onclick="selectAnswer(1,'A',this)">
+          <span class="answer-letter">A</span>
+          It's clear in my head but I haven't started building it yet
+        </button>
+        <button class="answer-btn" onclick="selectAnswer(1,'B',this)">
+          <span class="answer-letter">B</span>
+          I've built it (or mostly built it) but it's not out there yet
+        </button>
+        <button class="answer-btn" onclick="selectAnswer(1,'C',this)">
+          <span class="answer-letter">C</span>
+          I've launched something before but I want to do it faster next time
+        </button>
+        <button class="answer-btn" onclick="selectAnswer(1,'D',this)">
+          <span class="answer-letter">D</span>
+          I'm not even sure what my product should be
+        </button>
+      </div>
+    </div>
+
+    <!-- ── STEP 2 ── -->
+    <div class="step" id="step-2">
+      <p class="step-counter">Question 2 of 5</p>
+      <p class="question-text">When you picture getting this thing launched, what's the part that makes you groan a bit?</p>
+      <div class="answers">
+        <button class="answer-btn" onclick="selectAnswer(2,'A',this)">
+          <span class="answer-letter">A</span>
+          Writing the sales page or figuring out what to actually say about it
+        </button>
+        <button class="answer-btn" onclick="selectAnswer(2,'B',this)">
+          <span class="answer-letter">B</span>
+          Setting up all the tech — where it lives, how people pay, how they access it
+        </button>
+        <button class="answer-btn" onclick="selectAnswer(2,'C',this)">
+          <span class="answer-letter">C</span>
+          Finding enough people to sell it to
+        </button>
+        <button class="answer-btn" onclick="selectAnswer(2,'D',this)">
+          <span class="answer-letter">D</span>
+          Carving out the actual time to sit down and do it
+        </button>
+      </div>
+    </div>
+
+    <!-- ── STEP 3 ── -->
+    <div class="step" id="step-3">
+      <p class="step-counter">Question 3 of 5</p>
+      <p class="question-text">If you're honest, how clear is your product idea right now?</p>
+      <div class="answers">
+        <button class="answer-btn" onclick="selectAnswer(3,'A',this)">
+          <span class="answer-letter">A</span>
+          Very clear — I know exactly what it is and who it's for
+        </button>
+        <button class="answer-btn" onclick="selectAnswer(3,'B',this)">
+          <span class="answer-letter">B</span>
+          Fairly clear — I've got the bones of it but some bits are still fuzzy
+        </button>
+        <button class="answer-btn" onclick="selectAnswer(3,'C',this)">
+          <span class="answer-letter">C</span>
+          Not very clear — I've got a few ideas but haven't landed on the right one
+        </button>
+        <button class="answer-btn" onclick="selectAnswer(3,'D',this)">
+          <span class="answer-letter">D</span>
+          Starting from scratch — I don't have a product idea yet
+        </button>
+      </div>
+    </div>
+
+    <!-- ── STEP 4 ── -->
+    <div class="step" id="step-4">
+      <p class="step-counter">Question 4 of 5</p>
+      <p class="question-text">What's happened the last time you tried to move this forward?</p>
+      <div class="answers">
+        <button class="answer-btn" onclick="selectAnswer(4,'A',this)">
+          <span class="answer-letter">A</span>
+          I sat down to write the copy and just&hellip; stared at a blank page
+        </button>
+        <button class="answer-btn" onclick="selectAnswer(4,'B',this)">
+          <span class="answer-letter">B</span>
+          I got overwhelmed trying to figure out the tech side and gave up
+        </button>
+        <button class="answer-btn" onclick="selectAnswer(4,'C',this)">
+          <span class="answer-letter">C</span>
+          I ran out of time and it got bumped down the list again
+        </button>
+        <button class="answer-btn" onclick="selectAnswer(4,'D',this)">
+          <span class="answer-letter">D</span>
+          I couldn't decide what my product should actually be
+        </button>
+      </div>
+    </div>
+
+    <!-- ── STEP 5 ── -->
+    <div class="step" id="step-5">
+      <p class="step-counter">Question 5 of 5</p>
+      <p class="question-text">What would a successful launch actually change for you?</p>
+      <div class="answers">
+        <button class="answer-btn" onclick="selectAnswer(5,'A',this)">
+          <span class="answer-letter">A</span>
+          I'd have income that doesn't rely on me being available
+        </button>
+        <button class="answer-btn" onclick="selectAnswer(5,'B',this)">
+          <span class="answer-letter">B</span>
+          I'd prove to myself I can actually do this
+        </button>
+        <button class="answer-btn" onclick="selectAnswer(5,'C',this)">
+          <span class="answer-letter">C</span>
+          I'd finally have a system I can repeat for future products
+        </button>
+        <button class="answer-btn" onclick="selectAnswer(5,'D',this)">
+          <span class="answer-letter">D</span>
+          I'd have something concrete to send people to instead of just talking about what I do
+        </button>
+      </div>
+    </div>
+
+    <!-- ── LOADING STEP ── -->
+    <div class="step" id="step-loading">
+      <div class="loading-step">
+        <p class="loading-step__title">Working out your result&hellip;</p>
+        <p class="loading-step__sub">Give us just a second.</p>
+        <div class="spinner"></div>
+      </div>
+    </div>
+
+  </div><!-- /quiz-body -->
+
+  <script>
+    // ── RESULT URLs — update these once your pages are live ──
+    const RESULT_URLS = {
+      A: 'https://yourwebtoolkit.com/result-a',
+      B: 'https://yourwebtoolkit.com/result-b',
+      C: 'https://yourwebtoolkit.com/result-c',
+      D: 'https://yourwebtoolkit.com/result-d'
+    };
+
+    // ── STATE ──
+    const answers = {};        // { 1: 'A', 2: 'B', ... }
+    let currentStep = 0;       // 0 = email, 1-5 = questions
+    let tiebreaker = null;     // Q2 answer used to break ties
+
+    // ── PROGRESS BAR ──
+    function updateProgress(step) {
+      // 0 = 0%, Q1 start = 0%, Q5 complete = 100%
+      const pct = step === 0 ? 0 : Math.round(((step - 1) / 5) * 100);
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    // ── SHOW STEP ──
+    function showStep(id) {
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      const el = document.getElementById('step-' + id);
+      if (el) {
+        el.classList.add('active');
+        // Scroll to top of page / iframe top
+        window.scrollTo(0, 0);
+        try { window.top.scrollTo(0, 0); } catch(e) {}
+      }
+      updateProgress(typeof id === 'number' ? id : 5);
+    }
+
+    // ── EMAIL VALIDATION ──
+    function startQuiz() {
+      const firstName = document.getElementById('firstName').value.trim();
+      const email = document.getElementById('emailInput').value.trim();
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      let valid = true;
+
+      const fnErr = document.getElementById('firstNameError');
+      const emErr = document.getElementById('emailError');
+      const fnInput = document.getElementById('firstName');
+      const emInput = document.getElementById('emailInput');
+
+      if (!firstName) {
+        fnInput.classList.add('error');
+        fnErr.style.display = 'block';
+        valid = false;
+      } else {
+        fnInput.classList.remove('error');
+        fnErr.style.display = 'none';
+      }
+
+      if (!email || !emailRe.test(email)) {
+        emInput.classList.add('error');
+        emErr.style.display = 'block';
+        valid = false;
+      } else {
+        emInput.classList.remove('error');
+        emErr.style.display = 'none';
+      }
+
+      if (!valid) return;
+
+      // ── Hook up your email service here ──
+      // Example: submit to ConvertKit, Mailchimp, etc.
+      // fetch('YOUR_FORM_ENDPOINT', { method: 'POST', body: JSON.stringify({ firstName, email }) });
+
+      currentStep = 1;
+      showStep(1);
+    }
+
+    // ── SELECT AN ANSWER ──
+    function selectAnswer(questionNum, letter, btn) {
+      // Highlight selected
+      btn.closest('.answers').querySelectorAll('.answer-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+
+      answers[questionNum] = letter;
+
+      // Save Q2 for tiebreaker
+      if (questionNum === 2) tiebreaker = letter;
+
+      // Advance after brief pause
+      setTimeout(() => {
+        if (questionNum < 5) {
+          currentStep = questionNum + 1;
+          showStep(currentStep);
+        } else {
+          showResult();
+        }
+      }, 380);
+    }
+
+    // ── CALCULATE & REDIRECT ──
+    function showResult() {
+      showStep('loading');
+      updateProgress(5);
+      document.getElementById('progressBar').style.width = '100%';
+
+      // Count scores
+      const scores = { A: 0, B: 0, C: 0, D: 0 };
+      Object.values(answers).forEach(a => { if (scores[a] !== undefined) scores[a]++; });
+
+      const max = Math.max(scores.A, scores.B, scores.C, scores.D);
+      const winners = Object.keys(scores).filter(k => scores[k] === max);
+
+      let result;
+      if (winners.length === 1) {
+        result = winners[0];
+      } else if (tiebreaker && winners.includes(tiebreaker)) {
+        // Q2 is the most direct "what's your bottleneck" question — use it to break ties
+        result = tiebreaker;
+      } else {
+        // Fall back to first winner in A→D order
+        result = winners[0];
+      }
+
+      const url = RESULT_URLS[result];
+
+      // Get email to pass as a parameter (useful for tagging in your email platform)
+      const email = encodeURIComponent(document.getElementById('emailInput').value.trim());
+      const firstName = encodeURIComponent(document.getElementById('firstName').value.trim());
+      const finalUrl = url + '?email=' + email + '&name=' + firstName;
+
+      // Navigate the TOP window so the result loads full-page, not inside the iframe
+      setTimeout(() => {
+        try {
+          window.top.location.href = finalUrl;
+        } catch(e) {
+          // Fallback if cross-origin restrictions apply
+          window.location.href = finalUrl;
+        }
+      }, 1400);
+    }
+  </script>
+
+</body>
+</html>
