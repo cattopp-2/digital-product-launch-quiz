@@ -159,6 +159,63 @@
       transition: background 0.15s ease, color 0.15s ease;
     }
 
+    /* ── NAV BUTTONS ── */
+    .quiz-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 28px;
+      gap: 12px;
+    }
+
+    .btn-back {
+      background: none;
+      border: 2px solid #d0d0d0;
+      border-radius: 4px;
+      color: #888;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 13px 24px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+      line-height: 1;
+    }
+
+    .btn-back:hover {
+      border-color: #999;
+      color: #555;
+    }
+
+    .btn-next {
+      background: #FFBD4A;
+      border: none;
+      border-radius: 4px;
+      color: #111;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+      line-height: 1;
+    }
+
+    .btn-next:hover:not(:disabled) {
+      background: #f5ae30;
+      transform: translateY(-1px);
+    }
+
+    .btn-next:disabled {
+      background: #e0e0e0;
+      color: #aaa;
+      cursor: not-allowed;
+    }
+
     /* ── EMAIL STEP ── */
     .email-step__intro {
       font-size: 17px;
@@ -211,7 +268,6 @@
       display: none;
     }
 
-    /* ── BUTTONS ── */
     .btn-primary {
       display: inline-block;
       background: #FFBD4A;
@@ -233,6 +289,13 @@
     .btn-primary:hover {
       background: #f5ae30;
       transform: translateY(-1px);
+    }
+
+    .privacy-note {
+      font-size: 13px;
+      color: #999;
+      margin-top: 14px;
+      font-style: italic;
     }
 
     /* ── LOADING STEP ── */
@@ -267,14 +330,6 @@
 
     @keyframes spin {
       to { transform: rotate(360deg); }
-    }
-
-    /* ── PRIVACY NOTE ── */
-    .privacy-note {
-      font-size: 13px;
-      color: #999;
-      margin-top: 14px;
-      font-style: italic;
     }
   </style>
 </head>
@@ -315,22 +370,10 @@
       <p class="step-counter">Question 1 of 5</p>
       <p class="question-text">You've got an idea for a digital product. Where are you with it right now?</p>
       <div class="answers">
-        <button class="answer-btn" onclick="selectAnswer(1,'A',this)">
-          <span class="answer-letter">A</span>
-          It's clear in my head but I haven't started building it yet
-        </button>
-        <button class="answer-btn" onclick="selectAnswer(1,'B',this)">
-          <span class="answer-letter">B</span>
-          I've built it (or mostly built it) but it's not out there yet
-        </button>
-        <button class="answer-btn" onclick="selectAnswer(1,'C',this)">
-          <span class="answer-letter">C</span>
-          I've launched something before but I want to do it faster next time
-        </button>
-        <button class="answer-btn" onclick="selectAnswer(1,'D',this)">
-          <span class="answer-letter">D</span>
-          I'm not even sure what my product should be
-        </button>
+        <button class="answer-btn" onclick="selectAnswer(1,'A',this)"><span class="answer-letter">A</span>It's clear in my head but I haven't started building it yet</button>
+        <button class="answer-btn" onclick="selectAnswer(1,'B',this)"><span class="answer-letter">B</span>I've built it (or mostly built it) but it's not out there yet</button>
+        <button class="answer-btn" onclick="selectAnswer(1,'C',this)"><span class="answer-letter">C</span>I've launched something before but I want to do it faster next time</button>
+        <button class="answer-btn" onclick="selectAnswer(1,'D',this)"><span class="answer-letter">D</span>I'm not even sure what my product should be</button>
       </div>
     </div>
 
@@ -339,22 +382,10 @@
       <p class="step-counter">Question 2 of 5</p>
       <p class="question-text">When you picture getting this thing launched, what's the part that makes you groan a bit?</p>
       <div class="answers">
-        <button class="answer-btn" onclick="selectAnswer(2,'A',this)">
-          <span class="answer-letter">A</span>
-          Writing the sales page or figuring out what to actually say about it
-        </button>
-        <button class="answer-btn" onclick="selectAnswer(2,'B',this)">
-          <span class="answer-letter">B</span>
-          Setting up all the tech — where it lives, how people pay, how they access it
-        </button>
-        <button class="answer-btn" onclick="selectAnswer(2,'C',this)">
-          <span class="answer-letter">C</span>
-          Finding enough people to sell it to
-        </button>
-        <button class="answer-btn" onclick="selectAnswer(2,'D',this)">
-          <span class="answer-letter">D</span>
-          Carving out the actual time to sit down and do it
-        </button>
+        <button class="answer-btn" onclick="selectAnswer(2,'A',this)"><span class="answer-letter">A</span>Writing the sales page or figuring out what to actually say about it</button>
+        <button class="answer-btn" onclick="selectAnswer(2,'B',this)"><span class="answer-letter">B</span>Setting up all the tech — where it lives, how people pay, how they access it</button>
+        <button class="answer-btn" onclick="selectAnswer(2,'C',this)"><span class="answer-letter">C</span>Finding enough people to sell it to</button>
+        <button class="answer-btn" onclick="selectAnswer(2,'D',this)"><span class="answer-letter">D</span>Carving out the actual time to sit down and do it</button>
       </div>
     </div>
 
@@ -363,22 +394,10 @@
       <p class="step-counter">Question 3 of 5</p>
       <p class="question-text">If you're honest, how clear is your product idea right now?</p>
       <div class="answers">
-        <button class="answer-btn" onclick="selectAnswer(3,'A',this)">
-          <span class="answer-letter">A</span>
-          Very clear — I know exactly what it is and who it's for
-        </button>
-        <button class="answer-btn" onclick="selectAnswer(3,'B',this)">
-          <span class="answer-letter">B</span>
-          Fairly clear — I've got the bones of it but some bits are still fuzzy
-        </button>
-        <button class="answer-btn" onclick="selectAnswer(3,'C',this)">
-          <span class="answer-letter">C</span>
-          Not very clear — I've got a few ideas but haven't landed on the right one
-        </button>
-        <button class="answer-btn" onclick="selectAnswer(3,'D',this)">
-          <span class="answer-letter">D</span>
-          Starting from scratch — I don't have a product idea yet
-        </button>
+        <button class="answer-btn" onclick="selectAnswer(3,'A',this)"><span class="answer-letter">A</span>Very clear — I know exactly what it is and who it's for</button>
+        <button class="answer-btn" onclick="selectAnswer(3,'B',this)"><span class="answer-letter">B</span>Fairly clear — I've got the bones of it but some bits are still fuzzy</button>
+        <button class="answer-btn" onclick="selectAnswer(3,'C',this)"><span class="answer-letter">C</span>Not very clear — I've got a few ideas but haven't landed on the right one</button>
+        <button class="answer-btn" onclick="selectAnswer(3,'D',this)"><span class="answer-letter">D</span>Starting from scratch — I don't have a product idea yet</button>
       </div>
     </div>
 
@@ -387,22 +406,10 @@
       <p class="step-counter">Question 4 of 5</p>
       <p class="question-text">What's happened the last time you tried to move this forward?</p>
       <div class="answers">
-        <button class="answer-btn" onclick="selectAnswer(4,'A',this)">
-          <span class="answer-letter">A</span>
-          I sat down to write the copy and just&hellip; stared at a blank page
-        </button>
-        <button class="answer-btn" onclick="selectAnswer(4,'B',this)">
-          <span class="answer-letter">B</span>
-          I got overwhelmed trying to figure out the tech side and gave up
-        </button>
-        <button class="answer-btn" onclick="selectAnswer(4,'C',this)">
-          <span class="answer-letter">C</span>
-          I ran out of time and it got bumped down the list again
-        </button>
-        <button class="answer-btn" onclick="selectAnswer(4,'D',this)">
-          <span class="answer-letter">D</span>
-          I couldn't decide what my product should actually be
-        </button>
+        <button class="answer-btn" onclick="selectAnswer(4,'A',this)"><span class="answer-letter">A</span>I sat down to write the copy and just&hellip; stared at a blank page</button>
+        <button class="answer-btn" onclick="selectAnswer(4,'B',this)"><span class="answer-letter">B</span>I got overwhelmed trying to figure out the tech side and gave up</button>
+        <button class="answer-btn" onclick="selectAnswer(4,'C',this)"><span class="answer-letter">C</span>I ran out of time and it got bumped down the list again</button>
+        <button class="answer-btn" onclick="selectAnswer(4,'D',this)"><span class="answer-letter">D</span>I couldn't decide what my product should actually be</button>
       </div>
     </div>
 
@@ -411,22 +418,10 @@
       <p class="step-counter">Question 5 of 5</p>
       <p class="question-text">What would a successful launch actually change for you?</p>
       <div class="answers">
-        <button class="answer-btn" onclick="selectAnswer(5,'A',this)">
-          <span class="answer-letter">A</span>
-          I'd have income that doesn't rely on me being available
-        </button>
-        <button class="answer-btn" onclick="selectAnswer(5,'B',this)">
-          <span class="answer-letter">B</span>
-          I'd prove to myself I can actually do this
-        </button>
-        <button class="answer-btn" onclick="selectAnswer(5,'C',this)">
-          <span class="answer-letter">C</span>
-          I'd finally have a system I can repeat for future products
-        </button>
-        <button class="answer-btn" onclick="selectAnswer(5,'D',this)">
-          <span class="answer-letter">D</span>
-          I'd have something concrete to send people to instead of just talking about what I do
-        </button>
+        <button class="answer-btn" onclick="selectAnswer(5,'A',this)"><span class="answer-letter">A</span>I'd have income that doesn't rely on me being available</button>
+        <button class="answer-btn" onclick="selectAnswer(5,'B',this)"><span class="answer-letter">B</span>I'd prove to myself I can actually do this</button>
+        <button class="answer-btn" onclick="selectAnswer(5,'C',this)"><span class="answer-letter">C</span>I'd finally have a system I can repeat for future products</button>
+        <button class="answer-btn" onclick="selectAnswer(5,'D',this)"><span class="answer-letter">D</span>I'd have something concrete to send people to instead of just talking about what I do</button>
       </div>
     </div>
 
@@ -437,6 +432,12 @@
         <p class="loading-step__sub">Give us just a second.</p>
         <div class="spinner"></div>
       </div>
+    </div>
+
+    <!-- ── NAVIGATION (shared, shown on Q1–Q5) ── -->
+    <div class="quiz-nav" id="quizNav" style="display:none;">
+      <button class="btn-back" id="btnBack" onclick="goBack()">&#8592; Back</button>
+      <button class="btn-next" id="btnNext" onclick="goNext()" disabled>Next &#8594;</button>
     </div>
 
   </div><!-- /quiz-body -->
@@ -451,13 +452,11 @@
     };
 
     // ── STATE ──
-    const answers = {};        // { 1: 'A', 2: 'B', ... }
-    let currentStep = 0;       // 0 = email, 1-5 = questions
-    let tiebreaker = null;     // Q2 answer used to break ties
+    const answers = {};
+    let currentStep = 0;
 
     // ── PROGRESS BAR ──
     function updateProgress(step) {
-      // 0 = 0%, Q1 start = 0%, Q5 complete = 100%
       const pct = step === 0 ? 0 : Math.round(((step - 1) / 5) * 100);
       document.getElementById('progressBar').style.width = pct + '%';
     }
@@ -466,13 +465,34 @@
     function showStep(id) {
       document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
       const el = document.getElementById('step-' + id);
-      if (el) {
-        el.classList.add('active');
-        // Scroll to top of page / iframe top
-        window.scrollTo(0, 0);
-        try { window.top.scrollTo(0, 0); } catch(e) {}
+      if (el) el.classList.add('active');
+
+      window.scrollTo(0, 0);
+      try { window.top.scrollTo(0, 0); } catch(e) {}
+
+      const nav = document.getElementById('quizNav');
+      const btnBack = document.getElementById('btnBack');
+      const btnNext = document.getElementById('btnNext');
+
+      if (typeof id === 'number' && id >= 1 && id <= 5) {
+        // Show nav
+        nav.style.display = 'flex';
+
+        // Back button: hide on Q1
+        btnBack.style.visibility = id === 1 ? 'hidden' : 'visible';
+
+        // Next button: enable only if this question already has an answer
+        const hasAnswer = !!answers[id];
+        btnNext.disabled = !hasAnswer;
+
+        // Last question label
+        btnNext.textContent = id === 5 ? 'See my result →' : 'Next →';
+
+        updateProgress(id);
+      } else {
+        nav.style.display = 'none';
+        updateProgress(id === 0 ? 0 : 5);
       }
-      updateProgress(typeof id === 'number' ? id : 5);
     }
 
     // ── EMAIL VALIDATION ──
@@ -482,100 +502,107 @@
       const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       let valid = true;
 
-      const fnErr = document.getElementById('firstNameError');
-      const emErr = document.getElementById('emailError');
       const fnInput = document.getElementById('firstName');
       const emInput = document.getElementById('emailInput');
+      const fnErr = document.getElementById('firstNameError');
+      const emErr = document.getElementById('emailError');
 
       if (!firstName) {
-        fnInput.classList.add('error');
-        fnErr.style.display = 'block';
-        valid = false;
+        fnInput.classList.add('error'); fnErr.style.display = 'block'; valid = false;
       } else {
-        fnInput.classList.remove('error');
-        fnErr.style.display = 'none';
+        fnInput.classList.remove('error'); fnErr.style.display = 'none';
       }
 
       if (!email || !emailRe.test(email)) {
-        emInput.classList.add('error');
-        emErr.style.display = 'block';
-        valid = false;
+        emInput.classList.add('error'); emErr.style.display = 'block'; valid = false;
       } else {
-        emInput.classList.remove('error');
-        emErr.style.display = 'none';
+        emInput.classList.remove('error'); emErr.style.display = 'none';
       }
 
       if (!valid) return;
 
       // ── Hook up your email service here ──
-      // Example: submit to ConvertKit, Mailchimp, etc.
       // fetch('YOUR_FORM_ENDPOINT', { method: 'POST', body: JSON.stringify({ firstName, email }) });
 
       currentStep = 1;
       showStep(1);
     }
 
-    // ── SELECT AN ANSWER ──
+    // ── SELECT AN ANSWER (highlight only — no auto-advance) ──
     function selectAnswer(questionNum, letter, btn) {
-      // Highlight selected
       btn.closest('.answers').querySelectorAll('.answer-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
-
       answers[questionNum] = letter;
 
-      // Save Q2 for tiebreaker
-      if (questionNum === 2) tiebreaker = letter;
+      // Enable the Next button
+      document.getElementById('btnNext').disabled = false;
+    }
 
-      // Advance after brief pause
-      setTimeout(() => {
-        if (questionNum < 5) {
-          currentStep = questionNum + 1;
-          showStep(currentStep);
-        } else {
-          showResult();
+    // ── NEXT ──
+    function goNext() {
+      if (!answers[currentStep]) return; // safety check
+      if (currentStep < 5) {
+        currentStep++;
+        showStep(currentStep);
+        // Restore previously selected answer highlight if they've been here before
+        restoreSelection(currentStep);
+      } else {
+        showResult();
+      }
+    }
+
+    // ── BACK ──
+    function goBack() {
+      if (currentStep <= 1) return;
+      currentStep--;
+      showStep(currentStep);
+      restoreSelection(currentStep);
+    }
+
+    // ── RESTORE HIGHLIGHT when navigating back/forward ──
+    function restoreSelection(step) {
+      const saved = answers[step];
+      if (!saved) return;
+      const stepEl = document.getElementById('step-' + step);
+      stepEl.querySelectorAll('.answer-btn').forEach(btn => {
+        btn.classList.remove('selected');
+        // Match by the letter span text
+        const letter = btn.querySelector('.answer-letter');
+        if (letter && letter.textContent.trim() === saved) {
+          btn.classList.add('selected');
         }
-      }, 380);
+      });
     }
 
     // ── CALCULATE & REDIRECT ──
     function showResult() {
+      document.getElementById('quizNav').style.display = 'none';
       showStep('loading');
-      updateProgress(5);
       document.getElementById('progressBar').style.width = '100%';
 
-      // Count scores
       const scores = { A: 0, B: 0, C: 0, D: 0 };
       Object.values(answers).forEach(a => { if (scores[a] !== undefined) scores[a]++; });
 
       const max = Math.max(scores.A, scores.B, scores.C, scores.D);
       const winners = Object.keys(scores).filter(k => scores[k] === max);
 
+      // Tiebreaker: use Q2 (most direct bottleneck indicator)
       let result;
       if (winners.length === 1) {
         result = winners[0];
-      } else if (tiebreaker && winners.includes(tiebreaker)) {
-        // Q2 is the most direct "what's your bottleneck" question — use it to break ties
-        result = tiebreaker;
+      } else if (answers[2] && winners.includes(answers[2])) {
+        result = answers[2];
       } else {
-        // Fall back to first winner in A→D order
         result = winners[0];
       }
 
-      const url = RESULT_URLS[result];
-
-      // Get email to pass as a parameter (useful for tagging in your email platform)
       const email = encodeURIComponent(document.getElementById('emailInput').value.trim());
       const firstName = encodeURIComponent(document.getElementById('firstName').value.trim());
-      const finalUrl = url + '?email=' + email + '&name=' + firstName;
+      const finalUrl = RESULT_URLS[result] + '?email=' + email + '&name=' + firstName;
 
-      // Navigate the TOP window so the result loads full-page, not inside the iframe
       setTimeout(() => {
-        try {
-          window.top.location.href = finalUrl;
-        } catch(e) {
-          // Fallback if cross-origin restrictions apply
-          window.location.href = finalUrl;
-        }
+        try { window.top.location.href = finalUrl; }
+        catch(e) { window.location.href = finalUrl; }
       }, 1400);
     }
   </script>
